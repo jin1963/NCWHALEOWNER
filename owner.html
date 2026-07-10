@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="NC Whale Stake Owner Dashboard"
+  />
+
+  <meta name="theme-color" content="#061326" />
+
+  <title>NC Whale Owner Dashboard</title>
+
+  <link rel="stylesheet" href="owner-style.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       HEADER
+  ========================================================== -->
+
+  <header class="app-header">
+
+    <div class="brand">
+
+      <div class="brand-logo">
+        NC
+      </div>
+
+      <div class="brand-text">
+        <h1>NC Whale Owner</h1>
+        <p>Owner Dashboard • BSC Mainnet</p>
+      </div>
+
+    </div>
+
+    <div class="wallet-actions">
+
+      <button
+        id="walletAddressBtn"
+        class="btn btn-wallet"
+        type="button"
+        disabled
+      >
+        Not Connected
+      </button>
+
+      <button
+        id="connectBtn"
+        class="btn btn-gold"
+        type="button"
+      >
+        Connect Owner
+      </button>
+
+      <button
+        id="refreshBtn"
+        class="btn btn-dark"
+        type="button"
+      >
+        Refresh
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================================================
+       STATUS
+  ========================================================== -->
+
+  <section class="status-section">
+
+    <div
+      id="statusBox"
+      class="status-box info"
+    >
+      Connect the contract owner wallet.
+    </div>
+
+  </section>
+
+
+  <main class="main-container">
+
+    <!-- =======================================================
+         OWNER VERIFICATION
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Owner Verification</h2>
+          <p>Only the deployed contract owner can use write functions</p>
+        </div>
+
+        <div
+          id="ownerStatusBadge"
+          class="network-badge"
+        >
+          Not Connected
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span class="stat-label">Connected Wallet</span>
+          <strong id="connectedWalletText">-</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Package Owner</span>
+          <strong id="packageOwnerText">-</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Staking Owner</span>
+          <strong id="stakingOwnerText">-</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Core Owner</span>
+          <strong id="coreOwnerText">-</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Owner Wallet</span>
+          <strong id="ownerWalletText">-</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">System Status</span>
+          <strong id="systemStatusText">Waiting</strong>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         SYSTEM OVERVIEW
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>System Overview</h2>
+          <p>Sales, packages, staking obligations and contract balances</p>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span class="stat-label">Package Count</span>
+          <strong id="packageCountText">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Total Sales</span>
+          <strong id="totalSalesText">0 USDT</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Total Purchases</span>
+          <strong id="totalPurchasesText">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Unique Buyers</span>
+          <strong id="uniqueBuyersText">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Referral Paid</span>
+          <strong id="referralPaidText">0 USDT</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Owner Received</span>
+          <strong id="ownerReceivedText">0 USDT</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Staking NC Balance</span>
+          <strong id="stakingNcBalanceText">0 NC</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Reserved NC</span>
+          <strong id="reservedNcText">0 NC</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Surplus NC</span>
+          <strong id="surplusNcText">0 NC</strong>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CREATE PACKAGE
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Create New Package</h2>
+          <p>Create a new USDT package with NC principal and daily reward</p>
+        </div>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="createName">
+            Package Name
+          </label>
+
+          <input
+            id="createName"
+            class="input-field"
+            type="text"
+            placeholder="TEST / WHALE / VIP"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="createPrice">
+            Price USDT
+          </label>
+
+          <input
+            id="createPrice"
+            class="input-field"
+            type="number"
+            min="0"
+            step="0.0001"
+            placeholder="10"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="createPrincipal">
+            Principal NC
+          </label>
+
+          <input
+            id="createPrincipal"
+            class="input-field"
+            type="number"
+            min="0"
+            step="0.0001"
+            placeholder="1000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="createDailyPercent">
+            Daily Reward %
+          </label>
+
+          <input
+            id="createDailyPercent"
+            class="input-field"
+            type="number"
+            min="0"
+            max="100"
+            step="0.01"
+            placeholder="0.5"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="createLockValue">
+            Lock Value
+          </label>
+
+          <input
+            id="createLockValue"
+            class="input-field"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="10"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="createLockUnit">
+            Lock Unit
+          </label>
+
+          <select
+            id="createLockUnit"
+            class="input-field"
+          >
+            <option value="seconds">Seconds</option>
+            <option value="minutes" selected>Minutes</option>
+            <option value="hours">Hours</option>
+            <option value="days">Days</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="createActive">
+            Package Status
+          </label>
+
+          <select
+            id="createActive"
+            class="input-field"
+          >
+            <option value="true" selected>Active</option>
+            <option value="false">Inactive</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="preview-box">
+
+        <span>Calculated values</span>
+
+        <div class="preview-grid">
+
+          <div>
+            <small>Price Units</small>
+            <strong id="createPriceUnits">0</strong>
+          </div>
+
+          <div>
+            <small>NC Units</small>
+            <strong id="createPrincipalUnits">0</strong>
+          </div>
+
+          <div>
+            <small>Reward BPS</small>
+            <strong id="createRewardBps">0</strong>
+          </div>
+
+          <div>
+            <small>Lock Seconds</small>
+            <strong id="createLockSeconds">0</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <button
+        id="createPackageBtn"
+        class="btn btn-gold btn-large"
+        type="button"
+        disabled
+      >
+        Create Package
+      </button>
+
+    </section>
+
+
+    <!-- =======================================================
+         PACKAGE LIST
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Existing Packages</h2>
+          <p>Select a package to edit, activate or deactivate</p>
+        </div>
+
+        <button
+          id="reloadPackagesBtn"
+          class="btn btn-dark"
+          type="button"
+        >
+          Reload Packages
+        </button>
+
+      </div>
+
+      <div
+        id="ownerPackageList"
+        class="package-grid"
+      >
+        <div class="loading-card">
+          Connect owner wallet to load packages.
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         UPDATE PACKAGE
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Update Package</h2>
+          <p>Select an existing package from the list before editing</p>
+        </div>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="updatePackageId">
+            Package ID
+          </label>
+
+          <input
+            id="updatePackageId"
+            class="input-field"
+            type="number"
+            readonly
+            placeholder="-"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="updateName">
+            Package Name
+          </label>
+
+          <input
+            id="updateName"
+            class="input-field"
+            type="text"
+            placeholder="Package name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="updatePrice">
+            Price USDT
+          </label>
+
+          <input
+            id="updatePrice"
+            class="input-field"
+            type="number"
+            min="0"
+            step="0.0001"
+            placeholder="10"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="updatePrincipal">
+            Principal NC
+          </label>
+
+          <input
+            id="updatePrincipal"
+            class="input-field"
+            type="number"
+            min="0"
+            step="0.0001"
+            placeholder="1000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="updateDailyPercent">
+            Daily Reward %
+          </label>
+
+          <input
+            id="updateDailyPercent"
+            class="input-field"
+            type="number"
+            min="0"
+            max="100"
+            step="0.01"
+            placeholder="0.5"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="updateLockValue">
+            Lock Value
+          </label>
+
+          <input
+            id="updateLockValue"
+            class="input-field"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="10"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="updateLockUnit">
+            Lock Unit
+          </label>
+
+          <select
+            id="updateLockUnit"
+            class="input-field"
+          >
+            <option value="seconds">Seconds</option>
+            <option value="minutes">Minutes</option>
+            <option value="hours">Hours</option>
+            <option value="days" selected>Days</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="updateActive">
+            Package Status
+          </label>
+
+          <select
+            id="updateActive"
+            class="input-field"
+          >
+            <option value="true">Active</option>
+            <option value="false">Inactive</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="action-grid">
+
+        <button
+          id="updatePackageBtn"
+          class="btn btn-cyan btn-large"
+          type="button"
+          disabled
+        >
+          Save Package Changes
+        </button>
+
+        <button
+          id="activatePackageBtn"
+          class="btn btn-success btn-large"
+          type="button"
+          disabled
+        >
+          Activate
+        </button>
+
+        <button
+          id="deactivatePackageBtn"
+          class="btn btn-danger btn-large"
+          type="button"
+          disabled
+        >
+          Deactivate
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         PACKAGE LIMITS
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Package Limits</h2>
+          <p>Set the minimum package price and maximum daily reward</p>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span class="stat-label">Current Minimum Price</span>
+          <strong id="currentMinPriceText">0 USDT</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Current Maximum Daily Reward</span>
+          <strong id="currentMaxDailyText">0%</strong>
+        </article>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="newMinPrice">
+            New Minimum Price USDT
+          </label>
+
+          <input
+            id="newMinPrice"
+            class="input-field"
+            type="number"
+            min="0"
+            step="0.0001"
+            placeholder="10"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="newMaxDailyPercent">
+            New Maximum Daily Reward %
+          </label>
+
+          <input
+            id="newMaxDailyPercent"
+            class="input-field"
+            type="number"
+            min="0"
+            max="100"
+            step="0.01"
+            placeholder="5"
+          />
+        </div>
+
+      </div>
+
+      <button
+        id="setPackageLimitsBtn"
+        class="btn btn-gold btn-large"
+        type="button"
+        disabled
+      >
+        Update Package Limits
+      </button>
+
+    </section>
+
+
+    <!-- =======================================================
+         REFERRAL AND OWNER SETTINGS
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Referral & Owner Settings</h2>
+          <p>Update direct referral percentage and payment wallet</p>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span class="stat-label">Current Referral</span>
+          <strong id="currentReferralText">0%</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Current Default Sponsor</span>
+          <strong id="defaultSponsorText">-</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Current Owner Wallet</span>
+          <strong id="currentOwnerWalletText">-</strong>
+        </article>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="newReferralPercent">
+            Referral %
+          </label>
+
+          <input
+            id="newReferralPercent"
+            class="input-field"
+            type="number"
+            min="0"
+            max="50"
+            step="0.01"
+            placeholder="5"
+          />
+
+          <small class="help-text">
+            Contract maximum is 50%.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="newOwnerWallet">
+            New Owner Wallet
+          </label>
+
+          <input
+            id="newOwnerWallet"
+            class="input-field"
+            type="text"
+            placeholder="0x..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="newDefaultSponsor">
+            New Default Sponsor
+          </label>
+
+          <input
+            id="newDefaultSponsor"
+            class="input-field"
+            type="text"
+            placeholder="0x..."
+          />
+        </div>
+
+      </div>
+
+      <div class="action-grid">
+
+        <button
+          id="setReferralBtn"
+          class="btn btn-gold"
+          type="button"
+          disabled
+        >
+          Update Referral %
+        </button>
+
+        <button
+          id="setOwnerWalletBtn"
+          class="btn btn-cyan"
+          type="button"
+          disabled
+        >
+          Update Owner Wallet
+        </button>
+
+        <button
+          id="setDefaultSponsorBtn"
+          class="btn btn-dark"
+          type="button"
+          disabled
+        >
+          Update Default Sponsor
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         PAUSE SETTINGS
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Pause Controls</h2>
+          <p>Pause or resume buying and NC claiming</p>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span class="stat-label">Buy Status</span>
+          <strong id="buyPauseStatus">-</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Claim Status</span>
+          <strong id="claimPauseStatus">-</strong>
+        </article>
+
+      </div>
+
+      <div class="action-grid">
+
+        <button
+          id="pauseBuyBtn"
+          class="btn btn-danger"
+          type="button"
+          disabled
+        >
+          Pause Buying
+        </button>
+
+        <button
+          id="resumeBuyBtn"
+          class="btn btn-success"
+          type="button"
+          disabled
+        >
+          Resume Buying
+        </button>
+
+        <button
+          id="pauseClaimBtn"
+          class="btn btn-danger"
+          type="button"
+          disabled
+        >
+          Pause Claiming
+        </button>
+
+        <button
+          id="resumeClaimBtn"
+          class="btn btn-success"
+          type="button"
+          disabled
+        >
+          Resume Claiming
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         WITHDRAW SURPLUS NC
+    ======================================================== -->
+
+    <section class="section-card warning-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Withdraw Surplus NC</h2>
+          <p>Withdraw only NC that exceeds active staking obligations</p>
+        </div>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="surplusWithdrawTo">
+            Destination Address
+          </label>
+
+          <input
+            id="surplusWithdrawTo"
+            class="input-field"
+            type="text"
+            placeholder="0x..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="surplusWithdrawAmount">
+            Amount NC
+          </label>
+
+          <input
+            id="surplusWithdrawAmount"
+            class="input-field"
+            type="number"
+            min="0"
+            step="0.0001"
+            placeholder="1000"
+          />
+        </div>
+
+      </div>
+
+      <button
+        id="withdrawSurplusBtn"
+        class="btn btn-gold btn-large"
+        type="button"
+        disabled
+      >
+        Withdraw Surplus NC
+      </button>
+
+    </section>
+
+
+    <!-- =======================================================
+         EMERGENCY WITHDRAW
+    ======================================================== -->
+
+    <section class="section-card danger-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Emergency Withdraw 100%</h2>
+          <p>
+            This function can withdraw reserved NC and may prevent members
+            from claiming.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="emergencyContract">
+            Source Contract
+          </label>
+
+          <select
+            id="emergencyContract"
+            class="input-field"
+          >
+            <option value="staking">Staking Contract</option>
+            <option value="core">Core Contract</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="emergencyToken">
+            Token Contract Address
+          </label>
+
+          <input
+            id="emergencyToken"
+            class="input-field"
+            type="text"
+            placeholder="NC or USDT contract address"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="emergencyTo">
+            Destination Address
+          </label>
+
+          <input
+            id="emergencyTo"
+            class="input-field"
+            type="text"
+            placeholder="0x..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="emergencyAmount">
+            Token Amount
+          </label>
+
+          <input
+            id="emergencyAmount"
+            class="input-field"
+            type="number"
+            min="0"
+            step="0.0001"
+            placeholder="1000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="emergencyDecimals">
+            Token Decimals
+          </label>
+
+          <input
+            id="emergencyDecimals"
+            class="input-field"
+            type="number"
+            min="0"
+            max="36"
+            step="1"
+            value="18"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="emergencyConfirm">
+            Type CONFIRM
+          </label>
+
+          <input
+            id="emergencyConfirm"
+            class="input-field"
+            type="text"
+            placeholder="CONFIRM"
+          />
+        </div>
+
+      </div>
+
+      <button
+        id="emergencyWithdrawBtn"
+        class="btn btn-danger btn-large"
+        type="button"
+        disabled
+      >
+        Emergency Withdraw Token
+      </button>
+
+    </section>
+
+
+    <!-- =======================================================
+         CONTRACT ADDRESSES
+    ======================================================== -->
+
+    <section class="section-card">
+
+      <div class="section-title-row">
+
+        <div>
+          <h2>Contract Addresses</h2>
+          <p>Current NC Whale deployment</p>
+        </div>
+
+      </div>
+
+      <div class="contract-list">
+
+        <div class="contract-row">
+          <div>
+            <span>Package Contract</span>
+            <strong id="packageAddressText">-</strong>
+          </div>
+        </div>
+
+        <div class="contract-row">
+          <div>
+            <span>Staking Contract</span>
+            <strong id="stakingAddressText">-</strong>
+          </div>
+        </div>
+
+        <div class="contract-row">
+          <div>
+            <span>Core Contract</span>
+            <strong id="coreAddressText">-</strong>
+          </div>
+        </div>
+
+        <div class="contract-row">
+          <div>
+            <span>USDT Token</span>
+            <strong id="usdtAddressText">-</strong>
+          </div>
+        </div>
+
+        <div class="contract-row">
+          <div>
+            <span>NC Token</span>
+            <strong id="ncAddressText">-</strong>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       TRANSACTION MODAL
+  ========================================================== -->
+
+  <div
+    id="transactionModal"
+    class="modal-overlay hidden"
+  >
+
+    <div class="modal-card">
+
+      <div
+        id="modalSpinner"
+        class="spinner"
+      ></div>
+
+      <h3 id="modalTitle">
+        Processing Transaction
+      </h3>
+
+      <p id="modalMessage">
+        Confirm the transaction in your wallet.
+      </p>
+
+      <button
+        id="closeModalBtn"
+        class="btn btn-dark hidden"
+        type="button"
+      >
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <footer class="app-footer">
+
+    <strong>NC Whale Owner Dashboard</strong>
+
+    <p>
+      Sixteen Chain Ecosystem • BNB Smart Chain
+    </p>
+
+    <small>
+      Emergency withdrawal can remove tokens reserved for active members.
+      Verify every address and amount before confirming.
+    </small>
+
+  </footer>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================== -->
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"
+  ></script>
+
+  <script src="config.js"></script>
+  <script src="abi.js"></script>
+  <script src="owner.js"></script>
+
+</body>
+</html>
